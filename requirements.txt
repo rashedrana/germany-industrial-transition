@@ -4,3 +4,4 @@ matplotlib
 tabulate
 statsmodels
 python-docx
+openpyxl  # KPI workbook (outputs/Industry_KPI_Workbook.xlsx)

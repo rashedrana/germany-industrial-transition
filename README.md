@@ -71,15 +71,29 @@ germany-industrial-transition/
 │   ├── download_data.py   # fetch WDI via the public World Bank API
 │   ├── analysis.py        # all headline numbers -> outputs/results.json
 │   ├── build_db.py        # build industry.db, run SQL -> outputs/sql_results.md
+│   ├── etl_pipeline.py    # formal ETL: rebuilds the star-schema CSVs from the WDI sources (validates exactly)
 │   └── figures.py         # 8 figures (300 dpi) -> outputs/figures/
 ├── sql/
 │   └── queries.sql        # 9 documented queries
+├── notebooks/
+│   └── industry_key_numbers.ipynb  # reproduces every headline number + panel statistic from the data
+├── PIPELINE.md            # the extract -> transform -> load pipeline, row counts, rounding notes
 ├── outputs/
 │   ├── results.json
 │   ├── germany_yearly.csv
 │   ├── cross_country_2023.csv
 │   ├── sql_results.md
+│   ├── Industry_KPI_Workbook.xlsx  # KPI workbook (KPI cards, yearly series, panel comparison, decades, cross-section)
 │   └── figures/           # fig1..fig8 (PNG, 300 dpi)
+├── dashboard/
+│   ├── index.html         # interactive web dashboard (slicer audit + statistics lines, Nov 2026)
+│   ├── template.html      # dashboard source (index.html is built from it)
+│   ├── data.json          # dashboard data (panel series + 183-country cross-section)
+│   ├── model.html         # Data Model page (star-schema diagram, table dictionary)
+│   └── powerbi/
+│       ├── queries.sql    # SQL over the star-schema CSVs answering the dashboard questions
+│       ├── sql_results.md # the queries with their actual output tables
+│       └── DATA_DICTIONARY.md  # column-level dictionary for the star-schema tables
 └── paper/
     ├── paper_twocol.md    # journal paper, two-column version
     ├── paper.md           # journal paper, single-column version
@@ -99,6 +113,7 @@ pip install -r requirements.txt
 python src/download_data.py   # fetch WDI data into data/
 python src/analysis.py        # -> outputs/results.json
 python src/build_db.py        # -> industry.db, outputs/sql_results.md
+python src/etl_pipeline.py --validate-only  # check the star-schema CSVs rebuild exactly
 python src/figures.py         # -> outputs/figures/ (8 PNGs, 300 dpi)
 python paper/build_journal.py paper/paper_twocol.md --two-col
 python paper/build_journal.py paper/paper.md
