@@ -45,6 +45,10 @@ input[type=range]{width:100%;accent-color:var(--accent);margin-top:8px}
 .chartbox.tall{height:330px}
 .legend{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);margin-top:10px}
 .legend .grad{flex:0 0 170px;height:10px;border-radius:5px;background:linear-gradient(90deg,#f3efff,#7c3aed)}
+.fixed-badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.3px;text-transform:none;color:var(--muted);border:1px solid var(--border);background:var(--bg);border-radius:999px;padding:2px 8px;margin-left:8px;vertical-align:2px}
+.statline{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.55}
+.statline b{color:var(--ink)}
+.note{font-size:11.5px;color:var(--muted);margin-top:8px}
 /* bump chart */
 .bumpwrap{width:100%;overflow-x:auto}
 .bumpwrap svg{min-width:640px;width:100%;height:auto;display:block}
@@ -129,10 +133,13 @@ footer a{color:var(--accent)}
       <h3 id="trendTitle">Manufacturing value added (% of GDP)</h3>
       <div style="margin-bottom:8px" class="btnrow" id="trendToggles"></div>
       <div class="chartbox"><canvas id="trendChart"></canvas></div>
+      <div class="statline" id="statTrend"></div>
+      <div class="note">Full 1991–2024 series by design — the year slider sets the focus year for the KPI cards and single-year panels, not this axis.</div>
     </div>
     <div class="panel">
       <h3 id="compareTitle">Manufacturing share by country — 2024</h3>
       <div class="chartbox"><canvas id="compareChart"></canvas></div>
+      <div class="statline" id="statCompare"></div>
       <div style="font-size:12px;color:var(--muted);margin-top:8px">Click a bar to make that country the main view. Countries without data for the focus year are hidden.</div>
     </div>
   </div>
@@ -142,10 +149,12 @@ footer a{color:var(--accent)}
     <div class="panel">
       <h3 id="empTitle">Employment mix — Germany (% of jobs, stacked)</h3>
       <div class="chartbox sm"><canvas id="empChart"></canvas></div>
+      <div class="statline" id="statEmp"></div>
     </div>
     <div class="panel">
       <h3 id="ojTitle">Output vs industrial jobs — Germany</h3>
       <div class="chartbox sm"><canvas id="ojChart"></canvas></div>
+      <div class="statline" id="statOJ"></div>
     </div>
   </div>
 
@@ -154,51 +163,54 @@ footer a{color:var(--accent)}
     <div class="panel">
       <h3 id="prodTitle">Productivity — Germany</h3>
       <div class="chartbox sm"><canvas id="prodChart"></canvas></div>
+      <div class="statline" id="statProd"></div>
     </div>
     <div class="panel">
       <h3 id="htTitle">High-tech exports — share of manufactured exports, 2024</h3>
       <div class="chartbox sm"><canvas id="htChart"></canvas></div>
+      <div class="statline" id="statHT"></div>
     </div>
   </div>
 
   <!-- ============ CROSS-SECTION ============ -->
   <div class="panel">
-    <h3>Does being rich mean de-industrialising? Manufacturing share vs income, 183 countries (2023)</h3>
+    <h3>Does being rich mean de-industrialising? Manufacturing share vs income, 183 countries (2023)<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
     <div class="chartbox sm"><canvas id="crossChart"></canvas></div>
-    <div style="font-size:12px;color:var(--muted);margin-top:8px">Each dot is a country (2023). Germany (purple) sits well above the pack for its income level — the paper's regression finds income explains almost none of the difference between countries (R² = 0.008).</div>
+    <div class="statline"><b>Stat:</b> across 183 countries, income explains almost none of the variation in manufacturing share (OLS on log GDP per capita: slope 0.55, R² = 0.008, p = 0.23). Germany (18.9% at $63,140 per capita in 2023) sits <b>+6.7 pp above</b> its income-predicted share (12.2%). <b>Takeaway:</b> industrial weight is a matter of structure and policy, not income — a rich country does not have to de-industrialise.</div>
   </div>
 
   <!-- ============ NEW CHART TYPES (Q15–Q19) ============ -->
   <div class="panel">
-    <h3>Q15 · Bump chart — how the league table moved (manufacturing share rank, 1991 · 2000 · 2010 · 2024)</h3>
+    <h3>Q15 · Bump chart — how the league table moved (manufacturing share rank, 1991 · 2000 · 2010 · 2024)<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
     <div class="bumpwrap" id="bumpChart"></div>
-    <div style="font-size:12px;color:var(--muted);margin-top:6px">Ranked among the panel countries with data in that year (1991: 5 · 2000: 9 · 2010: 10 · 2024: 9). Germany starts on top, is passed by Japan by 2000 and by China by 2010, and holds #3 in 2024; the UK slides from #4 to last.</div>
+    <div class="statline"><b>Stat:</b> ranked among the panel countries with data in that year (1991: 5 · 2000: 9 · 2010: 10 · 2024: 9). Germany starts on top, is passed by Japan by 2000 and by China by 2010, and holds #3 in 2024; the UK slides from #4 to last (#9), France from #5 to #8. <b>Takeaway:</b> the table was remade from the top — China entered the series in 2004 at 31.5% and never gave the lead back.</div>
   </div>
 
   <div class="panel">
-    <h3>Q16 · Heatmap — manufacturing share of GDP (%), panel countries × 1991–2024</h3>
+    <h3>Q16 · Heatmap — manufacturing share of GDP (%), panel countries × 1991–2024<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
     <div class="heat" id="heatMap"></div>
     <div class="legend"><span>7%</span><div class="grad"></div><span>32%</span><span style="margin-left:8px">Darker = higher share · hover a cell for the exact value · hatched = no data</span></div>
+    <div class="statline"><b>Stat:</b> China is the darkest row throughout (peak 32.0% in 2006; still the panel's highest at 24.8% in 2024). The 2009 crisis column pales visibly for the European rows — Germany 17.3%, Italy 13.7%, EU 13.8%, each at or near its row minimum. <b>Takeaway:</b> the whole panel faded since the 1990s; the UK row fades most steadily of all, 16.2% → 8.0% with no recovery column anywhere.</div>
   </div>
 
   <div class="grid2b">
     <div class="panel">
-      <h3>Q17 · Diverging bar — change in manufacturing share, first year → latest (pp)</h3>
+      <h3>Q17 · Diverging bar — change in manufacturing share, first year → latest (pp)<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
       <div class="chartbox tall"><canvas id="divChart"></canvas></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:8px">Every bar points left: not one panel country gained manufacturing share. The UK lost most (−8.2 pp), Poland least (−3.2 pp).</div>
+      <div class="statline"><b>Stat:</b> every bar points left: not one panel country gained manufacturing share. The UK lost most (−8.2 pp), then China (−6.7 pp) and Germany (−6.6 pp); Poland lost least (−3.2 pp). <b>Takeaway:</b> losing share is universal — only the speed differs.</div>
     </div>
     <div class="panel">
-      <h3>Q19 · Tile map — manufacturing share across Europe, 2023 (%)</h3>
+      <h3>Q19 · Tile map — manufacturing share across Europe, 2023 (%)<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
       <div class="tiles" id="tileMap"></div>
       <div class="legend"><span>3%</span><div class="grad"></div><span>32%</span><span style="margin-left:8px">One square per country, position ≈ geography · Germany outlined · hover for values</span></div>
-      <div style="font-size:12px;color:var(--muted);margin-top:6px">San Marino (31.8%) and Ireland (29.8%) top the map; a Central-European belt — Czechia, Slovenia, Switzerland, Germany, Poland, Hungary, Slovakia — forms the high-share core. Germany ranks #8 of the 43 European countries mapped.</div>
+      <div class="statline"><b>Stat:</b> San Marino (31.8%) and Ireland (29.8%) top the map, but the structural story is the Central-European belt — Czechia, Slovenia, Switzerland, Germany, Poland, Hungary, Slovakia — forming a contiguous high-share core. Germany ranks #8 of the 43 European countries mapped. <b>Takeaway:</b> manufacturing weight clusters in Central Europe; the west and north-west are pale (France 9.8%, UK 8.2%, Norway 5.6%).</div>
     </div>
   </div>
 
   <div class="panel">
-    <h3>Q18 · Small multiples — the same story, ten shapes (manufacturing share 1991–2024, uniform 0–35% scale)</h3>
+    <h3>Q18 · Small multiples — the same story, ten shapes (manufacturing share 1991–2024, uniform 0–35% scale)<span class="fixed-badge">Fixed comparison — ignores slicers by design</span></h3>
     <div class="smgrid" id="smGrid"></div>
-    <div style="font-size:12px;color:var(--muted);margin-top:8px">Germany, Italy and the EU drop steeply in the 1990s then plateau; France slides almost without pause; China arcs to a 2006 peak of 32.0%; Poland alone draws a U-turn, dipping to 14.1% in 2002 before recovering.</div>
+    <div class="statline"><b>Stat:</b> ten different shapes — Germany, Italy and the EU drop steeply in the 1990s then plateau; France slides almost without pause; the UK's line is the steepest continuous descent; China arcs to a 2006 peak of 32.0%; Poland alone draws a U-turn, dipping to 14.1% in 2002 before recovering to 16.1% by 2024. <b>Takeaway:</b> the same transition did not happen ten times — each country has its own shape.</div>
   </div>
 
   <!-- ============ DATA SOURCE ============ -->
@@ -262,7 +274,7 @@ document.getElementById("yearSlider").addEventListener("input", e=>{
   focusYear = +e.target.value; document.getElementById("yearBig").textContent = focusYear; refresh();
 });
 document.querySelectorAll("#metricBtns .cbtn").forEach(b=>{
-  b.onclick=()=>{ metric=b.dataset.m; document.querySelectorAll("#metricBtns .cbtn").forEach(x=>x.classList.toggle("on",x===b)); drawTrend(); };
+  b.onclick=()=>{ metric=b.dataset.m; document.querySelectorAll("#metricBtns .cbtn").forEach(x=>x.classList.toggle("on",x===b)); drawTrend(); drawStats(); };
 });
 
 /* ---------- KPI cards ---------- */
@@ -470,9 +482,113 @@ function drawTiles(){
   }).join("");
 }
 
+/* ---------- panel statistics (computed live from the data) ---------- */
+function pairs(arr){ const out=[]; arr.forEach((v,i)=>{ if(v!==null&&v!==undefined) out.push([YEARS[i],v]); }); return out; }
+function ols(ps){
+  if(ps.length<2) return null;
+  const n=ps.length, mx=ps.reduce((a,p)=>a+p[0],0)/n, my=ps.reduce((a,p)=>a+p[1],0)/n;
+  let sxx=0, sxy=0, syy=0;
+  ps.forEach(p=>{ const dx=p[0]-mx, dy=p[1]-my; sxx+=dx*dx; sxy+=dx*dy; syy+=dy*dy; });
+  if(sxx===0||syy===0) return null;
+  const slope=sxy/sxx, inter=my-slope*mx;
+  let ssr=0; ps.forEach(p=>{ const e=p[1]-(slope*p[0]+inter); ssr+=e*e; });
+  return {slope:slope, r2:1-ssr/syy};
+}
+function pearson(ps){
+  if(ps.length<2) return null;
+  const n=ps.length, mx=ps.reduce((a,p)=>a+p[0],0)/n, my=ps.reduce((a,p)=>a+p[1],0)/n;
+  let sxx=0, syy=0, sxy=0;
+  ps.forEach(p=>{ const dx=p[0]-mx, dy=p[1]-my; sxx+=dx*dx; syy+=dy*dy; sxy+=dx*dy; });
+  if(sxx===0||syy===0) return null;
+  return sxy/Math.sqrt(sxx*syy);
+}
+function cagr(a,b,n){ return (Math.pow(b/a,1/n)-1)*100; }
+function median(vs){ const s=[...vs].sort((a,b)=>a-b), n=s.length; return n%2 ? s[(n-1)/2] : (s[n/2-1]+s[n/2])/2; }
+function rankOf(key, year){
+  const j=yi(year);
+  const rows=DATA.countries.map(c=>[c,S(c)[key][j]]).filter(p=>p[1]!==null&&p[1]!==undefined).sort((a,b)=>b[1]-a[1]);
+  const i=rows.findIndex(p=>p[0]===primary);
+  return i<0 ? null : {rank:i+1, n:rows.length, top:rows[0][0], topVal:rows[0][1], val:rows[i][1]};
+}
+function setStat(id, html){ const el=document.getElementById(id); if(el) el.innerHTML=html; }
+function drawStats(){
+  const s=S(primary);
+  /* trend: OLS slope + R2 for the selected metric, primary country */
+  const ps=pairs(s[metric]);
+  const o=ols(ps);
+  const unit={manufShare:"pp", manufVA:"$bn", gdpPerWorker:"$"}[metric];
+  const dec={manufShare:2, manufVA:2, gdpPerWorker:0}[metric];
+  const fmtV={manufShare:v=>v.toFixed(1)+"%", manufVA:v=>"$"+Math.round(v).toLocaleString("en-US")+"bn", gdpPerWorker:v=>"$"+Math.round(v).toLocaleString("en-US")}[metric];
+  if(!o){
+    const only=ps.length===1 ? `${ps[0][0]} value ${fmtV(ps[0][1])}` : "no data";
+    setStat("statTrend", `<b>Stat:</b> ${primary}: only the ${only} exists in this WDI vintage — no trend can be fitted.`);
+  } else {
+    const first=ps[0], last=ps[ps.length-1];
+    const d=last[1]-first[1];
+    const dTxt=metric==="manufShare" ? `${d>0?"+":""}${d.toFixed(1)} pp` : `${d>0?"+":""}${((d/first[1])*100).toFixed(1)}%`;
+    const strength=o.r2>=0.7?"a steady trend":o.r2>=0.3?"a noisy drift":"barely a trend — the line wanders";
+    const eps={manufShare:0.01, manufVA:0.1, gdpPerWorker:10}[metric];
+    const dir=Math.abs(o.slope)<eps?"essentially flat on trend"
+      :metric==="manufShare"?(o.slope<0?"the share drifted down":"the share drifted up")
+      :metric==="manufVA"?(o.slope<0?"output shrank on trend":"output grew on trend")
+      :"productivity rose on trend";
+    setStat("statTrend", `<b>Stat:</b> ${primary}: ${o.slope>0?"+":""}${o.slope.toFixed(dec)} ${unit}/yr (OLS, R² = ${o.r2.toFixed(2)}, ${first[0]}–${last[0]}). ${fmtV(first[1])} (${first[0]}) → ${fmtV(last[1])} (${last[0]}), ${dTxt}. <b>Takeaway:</b> ${dir} — ${strength}.`);
+  }
+  /* compare: rank of the primary country in the focus year */
+  const rk=rankOf("manufShare", focusYear);
+  if(rk){
+    const gap=rk.topVal-rk.val;
+    setStat("statCompare", `<b>Stat:</b> ${primary} ranks <b>#${rk.rank} of ${rk.n}</b> in ${focusYear} (${rk.val.toFixed(1)}% of GDP). Top: ${rk.top} (${rk.topVal.toFixed(1)}%). <b>Takeaway:</b> ${rk.rank===1?`the panel's most industrial economy in ${focusYear}.`:`${gap.toFixed(1)} pp behind ${rk.top}.`}`);
+  } else {
+    setStat("statCompare", `<b>Stat:</b> no manufacturing-share data for ${primary} in ${focusYear} — the series ends earlier in this WDI vintage.`);
+  }
+  /* employment mix: first -> last */
+  const pe=pairs(s.empIndustry), pv=pairs(s.empServices);
+  if(pe.length>1&&pv.length>1){
+    const di=pe[pe.length-1][1]-pe[0][1], ds=pv[pv.length-1][1]-pv[0][1];
+    const tw=di<0&&ds>0?"the jobs mix shifted from industry toward services.":di>0&&ds>0?"both industry and services gained share as agriculture shrank.":"the mix moved — industry "+(di>0?"+":"")+di.toFixed(1)+" pp, services "+(ds>0?"+":"")+ds.toFixed(1)+" pp.";
+    setStat("statEmp", `<b>Stat:</b> industry ${pe[0][1].toFixed(1)}% → ${pe[pe.length-1][1].toFixed(1)}% of jobs (${pe[0][0]}→${pe[pe.length-1][0]}, ${di>0?"+":""}${di.toFixed(1)} pp), services ${pv[0][1].toFixed(1)}% → ${pv[pv.length-1][1].toFixed(1)}% (${ds>0?"+":""}${ds.toFixed(1)} pp). <b>Takeaway:</b> ${tw}`);
+  } else {
+    setStat("statEmp", `<b>Stat:</b> no employment-mix data for ${primary} in this WDI vintage.`);
+  }
+  /* output vs jobs: % changes + correlation */
+  const po=pairs(s.manufVA), pj=pairs(s.indEmp);
+  const common=po.filter(p=>pj.some(q=>q[0]===p[0])).map(p=>[p[1], pj.find(q=>q[0]===p[0])[1]]);
+  if(po.length>1&&pj.length>1&&common.length>1){
+    const oc=(po[po.length-1][1]/po[0][1]-1)*100;
+    const r=pearson(common);
+    const jobsUp=pj[pj.length-1][1]>pj[0][1];
+    const tw=oc>0&&!jobsUp?"output grew while the workforce shrank — the two decoupled.":oc>0&&jobsUp?"output and jobs grew together.":oc<0&&!jobsUp?"output and jobs fell together.":"output and jobs moved in opposite directions.";
+    setStat("statOJ", `<b>Stat:</b> manufacturing output ${oc>0?"+":""}${oc.toFixed(1)}% since ${po[0][0]} while industrial employment ${jobsUp?"rose":"fell"} from ${pj[0][1].toFixed(2)}m to ${pj[pj.length-1][1].toFixed(2)}m (r = ${r===null?"—":r.toFixed(2)}). <b>Takeaway:</b> ${tw}`);
+  } else if(po.length===1){
+    setStat("statOJ", `<b>Stat:</b> only the ${po[0][0]} manufacturing-output value ($${Math.round(po[0][1]).toLocaleString("en-US")}bn) exists for ${primary} in this WDI vintage — no output-vs-jobs comparison can be drawn.`);
+  } else {
+    setStat("statOJ", `<b>Stat:</b> no output-vs-jobs comparison can be drawn for ${primary} in this WDI vintage.`);
+  }
+  /* productivity: CAGR split + VA per worker */
+  const pg=pairs(s.gdpPerWorker), pw=pairs(s.vaPerWorker);
+  const at=(arr,y)=>{ const p=arr.find(q=>q[0]===y); return p?p[1]:null; };
+  if(at(pg,1991)!==null&&at(pg,2010)!==null&&at(pg,2024)!==null){
+    const c1=cagr(at(pg,1991),at(pg,2010),19), c2=cagr(at(pg,2010),at(pg,2024),14);
+    const wc=pw.length>1?((pw[pw.length-1][1]/pw[0][1]-1)*100):null;
+    setStat("statProd", `<b>Stat:</b> GDP per worker grew ${c1.toFixed(2)}%/yr (1991–2010) vs ${c2.toFixed(2)}%/yr (2010–2024)${wc===null?"":`; manufacturing VA per industrial worker ${wc>0?"+":""}${wc.toFixed(1)}% since ${pw[0][0]}`}. <b>Takeaway:</b> ${c2<c1?"productivity growth slowed after 2010.":c2>c1?"productivity growth quickened after 2010.":"productivity growth was roughly steady across the two periods."}`);
+  } else {
+    setStat("statProd", `<b>Stat:</b> no 1991 / 2010 / 2024 productivity comparison can be drawn for ${primary} in this WDI vintage.`);
+  }
+  /* high-tech: rank + panel median in the focus year */
+  const hk=rankOf("hightech", focusYear);
+  if(hk){
+    const vals=DATA.countries.map(c=>S(c).hightech[yi(focusYear)]).filter(v=>v!==null&&v!==undefined);
+    const med=median(vals);
+    setStat("statHT", `<b>Stat:</b> ${primary} ranks <b>#${hk.rank} of ${hk.n}</b> in ${focusYear} (${hk.val.toFixed(1)}% of manufactured exports); panel median ${med.toFixed(1)}%. Top: ${hk.top} (${hk.topVal.toFixed(1)}%). <b>Takeaway:</b> ${primary} sits ${hk.val>=med?"above":"below"} the panel median — ${hk.val>=med?"its export mix is more high-tech than most of the panel.":"its technology mix lags the panel's leaders."}`);
+  } else {
+    setStat("statHT", `<b>Stat:</b> no high-tech export data for ${primary} in ${focusYear}.`);
+  }
+}
+
 function refresh(){
   document.getElementById("kpis").innerHTML = kpiHTML();
-  drawTrend(); drawCompare(); drawEmp(); drawOJ(); drawProd(); drawHT();
+  drawTrend(); drawCompare(); drawEmp(); drawOJ(); drawProd(); drawHT(); drawStats();
 }
 refresh();
 drawCross();
