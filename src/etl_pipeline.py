@@ -1,8 +1,8 @@
-"""ETL pipeline — Germany's industrial transition (Industry project).
+"""ETL pipeline, Germany's industrial transition (Industry project).
 
 Formalises the extract → transform → load flow that was previously spread
 across ``src/download_data.py``, ``src/analysis.py`` and the one-off build
-of the Power BI star-schema CSVs (which had no saved builder — this script
+of the Power BI star-schema CSVs (which had no saved builder, this script
 is that builder, written from the committed files' verified structure).
 
 Pipeline
@@ -10,7 +10,7 @@ Pipeline
 extract   read the thirteen World Bank WDI panel downloads, the two
           2023 cross-country downloads and the World Bank country list
           (local copies in ``data/``; download with
-          ``src/download_data.py`` if missing — the live World Bank API
+          ``src/download_data.py`` if missing, the live World Bank API
           download stays there, this script needs no network).
 transform build the paper extract (``data/analysis_subset.csv``) and the
           Power BI star schema (``dashboard/powerbi/data/``):
@@ -22,7 +22,7 @@ load      write the CSVs; optionally rebuild the SQLite database
 
 Transform rules (verified against the committed files, 2026-11-29):
 a country-year enters FactCountryYear for every one of the 10 x 34 panel
-cells (340 rows); WDI gaps stay as missing values, never filled — that is
+cells (340 rows); WDI gaps stay as missing values, never filled, that is
 why ManufVA_bnUSD is empty in 106 rows (the US, China and the world have
 constant-price manufacturing VA for 2015 only in this WDI vintage) and
 HighTechExports_Pct is empty before 2007 (160 rows). FactIndicator keeps
@@ -31,7 +31,7 @@ one row per country x year x indicator only where the value exists
 exactly as in the paper. FactCountryYear_Full is the 183-country 2023
 regression sample (real countries only, GDP per capita PPP > 0).
 FactIndicator_Full is the panel long table remapped onto the 261-country
-dimension plus the 2023 cross-country rows — including 9 duplicated
+dimension plus the 2023 cross-country rows, including 9 duplicated
 (country, 2023, indicator 1) rows, where the panel and cross-country
 pulls return the same value for the same country (see PIPELINE.md).
 Country keys in DimCountry follow the panel order (DEU 1 ... WLD 10);
@@ -41,7 +41,7 @@ Rounding: FactCountryYear stores shares and value added in $bn to 2 dp,
 industrial employment / labour force / population in millions to 3 dp,
 and GDP per worker / GDP per capita to 0 dp. FactIndicator and
 FactIndicator_Full store Value to 4 dp, using Python's builtin round()
-— pandas .round() is NOT used there because its scale-multiply rounding
+pandas .round() is NOT used there because its scale-multiply rounding
 moves two industry-VA values by 1 float64 ULP (China 2012, World 2010).
 FactCountryYear_Full stores the manufacturing share to 2 dp and GDP per
 capita PPP to 0 dp.
@@ -87,7 +87,7 @@ FILES = {
 }
 
 # IndicatorKey, short name in the panel (None = derived / cross-only),
-# WDI code, display name, category, unit — exactly DimIndicator.csv.
+# WDI code, display name, category, unit, exactly DimIndicator.csv.
 INDICATORS = [
     (1, "manuf_share_gdp", "NV.IND.MANF.ZS",
      "Manufacturing value added (% of GDP)", "Structure", "% of GDP"),
@@ -158,7 +158,7 @@ def round4(series):
     return series.map(lambda v: round(v, 4) if pd.notna(v) else v)
 
 
-# ---------------------------------------------------------------- extract
+# extract
 def extract():
     """Read the WDI downloads + country list; return a dict of frames."""
     needed = ([DATA / fname for fname in FILES.values()]
@@ -169,7 +169,7 @@ def extract():
     if missing:
         raise FileNotFoundError(
             "Missing source file(s): " + ", ".join(str(p) for p in missing)
-            + " — run `python src/download_data.py` first.")
+            + "run `python src/download_data.py` first.")
     frames = {}
     for short, fname in FILES.items():
         frames[short] = pd.read_csv(DATA / fname)[
@@ -189,7 +189,7 @@ def extract():
     return frames
 
 
-# -------------------------------------------------------------- transform
+# transform
 def build_paper_extract(frames):
     """Wide 10-country x 1991-2024 panel (data/analysis_subset.csv).
 
@@ -305,7 +305,7 @@ def build_facts(panel, frames, panel_key, full_key):
     fi = fi[["CountryKey", "YearKey", "IndicatorKey", "Value"]]
 
     # 2023 cross-section: the paper's regression sample, exactly as in
-    # src/analysis.py Finding 8 — both indicators present, real
+    # src/analysis.py Finding 8, both indicators present, real
     # countries only (World Bank region != "Aggregates"), GDP per capita
     # PPP > 0. That filter turns the 228 / 241 raw cross rows into 183.
     countries = frames["countries"]
@@ -330,7 +330,7 @@ def build_facts(panel, frames, panel_key, full_key):
     # manufacturing-share pull, indicator 17 from the GDP-per-capita
     # pull). No de-duplication: the 9 panel countries with 2023
     # manufacturing-share data appear twice for (country, 2023,
-    # indicator 1) — once from the panel, once from the cross pull —
+    # indicator 1), once from the panel, once from the cross pull
     # with identical values. That is a quirk of the original build,
     # preserved here so the file reproduces exactly (see PIPELINE.md).
     remap = {panel_key[iso]: full_key[iso] for iso in PANEL}
@@ -365,7 +365,7 @@ def transform(frames):
     }
 
 
-# ------------------------------------------------------------------ load
+# load
 def load(tables, out_pb=PB, out_data=DATA):
     """Write the rebuilt tables to their committed locations."""
     out_data.mkdir(parents=True, exist_ok=True)
@@ -379,7 +379,7 @@ def load(tables, out_pb=PB, out_data=DATA):
     return len(tables)
 
 
-# ------------------------------------------------------------- validate
+# validate
 def validate(tables):
     """Compare rebuilt tables against the committed CSVs; print a report.
 
@@ -492,7 +492,7 @@ def validate(tables):
     dups = int(tables["FactIndicator_Full"].duplicated(
         subset=["CountryKey", "YearKey", "IndicatorKey"]).sum())
     print(f"INFO FactIndicator_Full duplicated (country, year, indicator) "
-          f"rows: {dups} (expected 9 — the panel/cross overlap, "
+          f"rows: {dups} (expected 9, the panel/cross overlap, "
           f"identical values)")
     if dups != 9:
         print("FAIL FactIndicator_Full: expected 9 duplicated rows, "

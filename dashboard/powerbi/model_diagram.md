@@ -1,4 +1,4 @@
-# Star Schema — Germany Industrial Transition (Power BI model)
+# Star Schema, Germany Industrial Transition (Power BI model)
 
 ```
                     DimCountry                      DimYear
@@ -41,9 +41,9 @@
 ## Design notes
 - Two fact shapes share the conformed DimCountry and DimYear dimensions: a wide
   country-year table for the KPI/chart measures, and a long indicator table so
-  any WDI series can be sliced by DimIndicator[Category] — the standard way to
+  any WDI series can be sliced by DimIndicator[Category], the standard way to
   combine headline measures with a flexible indicator bank.
-- The 2023 cross-section (183 countries, regional aggregates removed — the
+- The 2023 cross-section (183 countries, regional aggregates removed, the
   paper's regression sample) lives in FactCountryYear_Full and also feeds two
   indicators (1 and 17) of FactIndicator_Full for every country in the raw
   2023 download (261 dimension rows).
@@ -58,5 +58,5 @@
   manufacturing VA for the US, China and the world exists for 2015 only in
   this vintage.
 - Source data: `data/analysis_subset.csv` + `industry.db` of this repository
-  (World Bank WDI, accessed November 2026) — the same dataset used in the
+  (World Bank WDI, accessed November 2026), the same dataset used in the
   research paper, so the dashboard and the paper always agree number for number.

@@ -1,4 +1,4 @@
-# DAX Measures — Germany Industrial Transition (Power BI)
+# DAX Measures, Germany Industrial Transition (Power BI)
 
 Model tables: `FactCountryYear`, `FactIndicator`, `FactCountryYear_Full`,
 `DimCountry`, `DimYear`, `DimIndicator`.
@@ -136,7 +136,7 @@ DIVIDE (
 ) * 100
 ```
 
-## Long-table measure (FactIndicator — any indicator via slicer)
+## Long-table measure (FactIndicator, any indicator via slicer)
 
 ```dax
 Indicator Value =
@@ -202,7 +202,7 @@ RETURN
 (Duplicate as `... Rank 2000`, `... Rank 2010`, `... Rank 2024` with
 Y = 2000 / 2010 / 2024.)
 
-For the diverging bar (Q17) — first and last available values per country,
+For the diverging bar (Q17), first and last available values per country,
 so series that start late (China 2004, Poland 1995) or end early
 (US 2021) are compared over their own span:
 
@@ -243,7 +243,7 @@ MAXX ( ALL ( FactCountryYear ), FactCountryYear[ManufShare_Pct] )
 For the tile map (Q19), reuse `Manufacturing Share 2023 %` (above) on a
 shape/tile visual filtered to European countries
 (`DimCountry_Full[Region] = "Europe & Central Asia"`, Central Asian
-states removed in the visual filter) — no new measure needed. The small
+states removed in the visual filter), no new measure needed. The small
 multiples (Q18) reuse `Manufacturing Share %` with the country field in
 the small-multiples well of a line chart, y-axis fixed 0–35.
 
@@ -252,8 +252,8 @@ the small-multiples well of a line chart, y-axis fixed 0–35.
 Notes
 - KPI cards on Page 1 use: Manufacturing Share %, Manufacturing Output ($bn),
   Industrial Employment (m), GDP per Worker (PPP $), High-Tech Export Share %,
-  Industry Share % — each with its "vs 1991" companion measure as the delta
-  visual (high-tech exports use 2007 as the base — the series starts then).
+  Industry Share %, each with its "vs 1991" companion measure as the delta
+  visual (high-tech exports use 2007 as the base, the series starts then).
 - The gauge on Page 1 uses [Manufacturing Share %] with the maximum set to
   [Manufacturing Share % (1991)] so it reads as "share of the 1991 level kept".
 - `Manufacturing VA per Industrial Worker` is an approximation: industry

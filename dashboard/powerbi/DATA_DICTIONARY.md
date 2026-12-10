@@ -1,4 +1,4 @@
-# Data Dictionary — Germany Industrial Transition (Power BI model)
+# Data Dictionary, Germany Industrial Transition (Power BI model)
 
 Star-schema tables in `dashboard/powerbi/data/`. Two sizes of each fact
 and country table exist: the 10-country panel (1991–2024) and the full
@@ -25,7 +25,7 @@ DimCountry_Full (CountryKey) ──> FactIndicator_Full   <── DimYear (YearK
 DimIndicator (IndicatorKey) ──> FactIndicator_Full
 ```
 
-## DimCountry / DimCountry_Full — country dimension
+## DimCountry / DimCountry_Full, country dimension
 
 | Column | Type | Description |
 |---|---|---|
@@ -40,12 +40,12 @@ Europe & Central Asia 58 · Sub-Saharan Africa 48 · Aggregates 44 ·
 Latin America & Caribbean 42 · East Asia & Pacific 37 · Middle East,
 North Africa, Afghanistan & Pakistan 23 · South Asia 6 · North
 America 3. The 35 remaining entities in `data/wb_countries.csv` (e.g.
-AFR, HIC, LIC — IBRD/IDA classification aggregates) were not returned
+AFR, HIC, LIC, IBRD/IDA classification aggregates) were not returned
 by the cross-country pull and are absent; the five income-group rows in
 the cross files (High income, Low income, Lower middle income, Not
 classified, Upper middle income) have no ISO code and get no key.
 
-## DimYear — year dimension
+## DimYear, year dimension
 
 | Column | Type | Description |
 |---|---|---|
@@ -55,7 +55,7 @@ classified, Upper middle income) have no ISO code and get no key.
 
 Rows: 34.
 
-## DimIndicator — indicator dimension
+## DimIndicator, indicator dimension
 
 | Column | Type | Description |
 |---|---|---|
@@ -91,11 +91,11 @@ Keys 1–13 are the WDI panel indicators. Keys 14–16 are derived in
 data prep (see `FactIndicator` below). Key 17 exists only in the 2023
 cross-section, so it appears only in `FactIndicator_Full`.
 
-## FactCountryYear — country-year indicators (panel)
+## FactCountryYear, country-year indicators (panel)
 
 Grain: one row per country × year, 1991–2024 (10 × 34 = 340 rows). No
 row is dropped: WDI gaps stay as missing values (empty cells), never
-filled — see the coverage notes below and in `PIPELINE.md`.
+filled, see the coverage notes below and in `PIPELINE.md`.
 
 | Column | Type | Source / derivation | Notes |
 |---|---|---|---|
@@ -103,7 +103,7 @@ filled — see the coverage notes below and in `PIPELINE.md`.
 | YearKey | integer, FK → DimYear | Year | 1991–2024. |
 | ManufShare_Pct | float, % of GDP, 2 dp | NV.IND.MANF.ZS | Germany 1991: 24.62, 2024: 18.01. Empty in 35 rows (series start late: Poland 1995, Japan 1994, US 1997, China 2004). |
 | IndustryShare_Pct | float, % of GDP, 2 dp | NV.IND.TOTL.ZS | Germany 1991: 33.27, 2024: 25.62. Empty in 16 rows. |
-| ManufVA_bnUSD | float, bn constant 2015 US$, 2 dp | NV.IND.MANF.KD ÷ 1e9 | Germany 1991: 531.70, 2024: 710.83 (the paper cites $531.7bn / $710.8bn at 1 dp). Empty in 106 rows — the US, China and the world have this series for 2015 only in this WDI vintage. |
+| ManufVA_bnUSD | float, bn constant 2015 US$, 2 dp | NV.IND.MANF.KD ÷ 1e9 | Germany 1991: 531.70, 2024: 710.83 (the paper cites $531.7bn / $710.8bn at 1 dp). Empty in 106 rows, the US, China and the world have this series for 2015 only in this WDI vintage. |
 | IndustryVA_bnUSD | float, bn constant 2015 US$, 2 dp | NV.IND.TOTL.KD ÷ 1e9 | Germany 1991: 798.61. Empty in 41 rows. |
 | EmpIndustry_Pct | float, % of employment, 2 dp | SL.IND.EMPL.ZS | Germany 1991: 38.43, 2024: 26.29. Complete. |
 | EmpServices_Pct | float, % of employment, 2 dp | SL.SRV.EMPL.ZS | Germany 1991: 57.92, 2024: 72.62. Complete. |
@@ -111,14 +111,14 @@ filled — see the coverage notes below and in `PIPELINE.md`.
 | IndustrialEmployment_m | float, millions of persons, 3 dp | Derived: labour force × (1 − unemployment rate) × industry employment share ÷ 1e6 | Germany 1991: 14.532, 2024: 11.124. Complete. |
 | GDPperWorker_PPP | float, constant 2017 PPP $, 0 dp | SL.GDP.PCAP.EM.KD | Germany 1991: 93525, 2024: 123669. Complete. |
 | GDPperCapita_USD | float, constant 2015 US$, 0 dp | NY.GDP.PCAP.KD | Germany 1991: 31057. Complete. |
-| HighTechExports_Pct | float, % of manufactured exports, 2 dp | TX.VAL.TECH.MF.ZS | Published only from 2007 — empty in 160 rows. Germany 2024: 17.98. |
+| HighTechExports_Pct | float, % of manufactured exports, 2 dp | TX.VAL.TECH.MF.ZS | Published only from 2007, empty in 160 rows. Germany 2024: 17.98. |
 | Unemployment_Pct | float, %, 2 dp | SL.UEM.TOTL.ZS | Germany 1991: 5.32. Complete. |
 | LabourForce_m | float, millions of persons, 3 dp | SL.TLF.TOTL.IN ÷ 1e6 | Germany 1991: 39.934. Complete. |
 | Population_m | float, millions of persons, 3 dp | SP.POP.TOTL ÷ 1e6 | Germany 1991: 80.014. Complete. |
 
 Rows: 340.
 
-## FactIndicator — indicator values, long form (panel)
+## FactIndicator, indicator values, long form (panel)
 
 Grain: one row per country × year × indicator, only where the value
 exists. Missing WDI values produce no row (unlike
@@ -128,7 +128,7 @@ exists. Missing WDI values produce no row (unlike
 |---|---|---|
 | CountryKey | integer, FK → DimCountry | Country (panel key). |
 | YearKey | integer, FK → DimYear | Year. |
-| IndicatorKey | integer, FK → DimIndicator | Indicator (keys 1–16 only — key 17 is cross-section only). |
+| IndicatorKey | integer, FK → DimIndicator | Indicator (keys 1–16 only, key 17 is cross-section only). |
 | Value | float, 4 dp | Indicator value, in the unit of `DimIndicator[Unit]`. WDI values are stored as published; derived values are computed as below. |
 
 Rows: 4,870. Rows per indicator key: 1: 305 · 2: 324 · 3: 234 ·
@@ -140,18 +140,18 @@ share; key 12 has 180 because high-tech exports start in 2007.)
 
 Derived indicators, computed exactly as in the paper
 (`src/analysis.py`):
-- **Key 14 — Industrial employment (millions)** = labour force ×
+- **Key 14, Industrial employment (millions)** = labour force ×
   (1 − unemployment rate) × industry employment share ÷ 1e6.
   Germany 1991: 14.5317.
-- **Key 15 — Manufacturing VA per industrial worker** =
+- **Key 15, Manufacturing VA per industrial worker** =
   manufacturing value added (constant 2015 US$) ÷ industrial
   employment. Industry employment is a proxy for manufacturing
   employment, so this is an **approximation** and is labelled as such
   in the paper. Germany 1991: 36588.8641, 2024: 63899.7843.
-- **Key 16 — Manufacturing VA per capita** = manufacturing value
+- **Key 16, Manufacturing VA per capita** = manufacturing value
   added ÷ population. Germany 1991: 6645.0942, 2024: 8511.2622.
 
-## FactCountryYear_Full — 2023 cross-section
+## FactCountryYear_Full, 2023 cross-section
 
 Grain: one row per country, 2023 only. This is the paper's regression
 sample (183 countries), not the raw cross-country pull: both
@@ -168,11 +168,11 @@ with a manufacturing share and 241 with GDP per capita PPP.
 
 Rows: 183.
 
-## FactIndicator_Full — indicator values, long form (panel + cross-section)
+## FactIndicator_Full, indicator values, long form (panel + cross-section)
 
 Grain: one row per country × year × indicator. Composition: the
 4,870 `FactIndicator` rows remapped onto `DimCountry_Full` keys,
-plus the 2023 cross-country rows — 228 for indicator 1
+plus the 2023 cross-country rows, 228 for indicator 1
 (manufacturing share) and 241 for indicator 17 (GDP per capita PPP).
 
 | Column | Type | Description |
@@ -186,9 +186,9 @@ Rows: 5,339. Rows per indicator key: 1: 533 · 2: 324 · 3: 234 ·
 4: 299 · 5: 340 · 6: 340 · 7: 340 · 8: 340 · 9: 340 · 10: 340 ·
 11: 340 · 12: 180 · 13: 340 · 14: 340 · 15: 234 · 16: 234 · 17: 241.
 
-**Known quirk — 9 duplicated rows.** For 2023, indicator 1, the 9
+**Known quirk, 9 duplicated rows.** For 2023, indicator 1, the 9
 panel countries with data (everyone except the US, whose series ends
-in 2021) appear twice with identical values — once from the panel
+in 2021) appear twice with identical values, once from the panel
 remap, once from the cross-country pull (e.g. Germany 2023: 18.9403
 twice). The original build concatenated the two sources without
 de-duplicating, and the pipeline reproduces that exactly so the file

@@ -4,7 +4,7 @@
 --
 -- Dataset: World Bank World Development Indicators (WDI), accessed
 -- November 2026. Star schema, one CSV per table in powerbi/data/ :
---   FactCountryYear       (country x year: the 10-country panel 1991-2024,
+--   FactCountryYear       (country x year: the 10-country panel 1991–2024,
 --                          340 rows, headline measures incl. derived
 --                          industrial employment)
 --   FactIndicator         (country x year x indicator: the panel long
@@ -16,7 +16,7 @@
 --                          countries, 5,339 rows)
 --   DimCountry            (10 panel countries, CountryKey 1-10)
 --   DimCountry_Full       (261 countries and aggregates)
---   DimYear               (1991-2024, with decade band)
+--   DimYear               (1991–2024, with decade band)
 --   DimIndicator          (17 indicators: 13 WDI + GDP per capita PPP +
 --                          3 derived)
 --
@@ -59,8 +59,8 @@
 --     which carries the full-precision dollar values. The wide table
 --     FactCountryYear.ManufVA_bnUSD carries the same series rounded to
 --     two decimals, and two of the six sub-period deltas sit exactly on
---     a 0.1 rounding boundary there (2000-2008: 631.44 - 539.29 = 92.15,
---     2009-2018: 749.61 - 505.66 = 243.95), so the rounded table gives
+--     a 0.1 rounding boundary there (2000–2008: 631.44 - 539.29 = 92.15,
+--     2009–2018: 749.61 - 505.66 = 243.95), so the rounded table gives
 --     92.2 and 243.9 while the published figures are 92.1 and 244.0.
 --     From the full-precision long table the six deltas reproduce the
 --     published Q6 figures exactly. The endpoint values agree in both
@@ -76,7 +76,7 @@
 -- ============================================================================
 
 
--- Q1 -- Germany manufacturing share and output, 1991-2024 (the KPI-card
+-- Q1 -- Germany manufacturing share and output, 1991–2024 (the KPI-card
 -- series behind the line chart).
 -- Expected (QUESTIONS.md Q1, Q3): share 24.6% in 1991 -> 18.0% in 2024,
 -- output $531.7bn -> $710.8bn. The share troughed at 17.3% in the 2009
@@ -127,8 +127,8 @@ LIMIT 1;
 -- Germany, constant 2015 US$bn. Computed from FactIndicator,
 -- IndicatorKey 3 (manufacturing value added, constant 2015 US$), in
 -- full-precision dollars divided by 1e9 -- see the header note.
--- Expected (QUESTIONS.md Q6): 1991-2000 +7.6, 2000-2008 +92.1,
--- 2008-2009 -125.8, 2009-2018 +244.0, 2018-2022 +5.0, 2022-2024 -43.8.
+-- Expected (QUESTIONS.md Q6): 1991–2000 +7.6, 2000–2008 +92.1,
+-- 2008–2009 -125.8, 2009–2018 +244.0, 2018–2022 +5.0, 2022–2024 -43.8.
 -- Net 1991->2024: +179.1.
 WITH v AS (
     SELECT

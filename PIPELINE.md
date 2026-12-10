@@ -1,8 +1,8 @@
-# ETL Pipeline — Germany's Industrial Transition
+# ETL Pipeline, Germany's Industrial Transition
 
 How the data behind this project (and its Power BI dashboard) gets from the
 published sources to the files in this repository. The pipeline was
-informal when the project was built — a download script, an analysis
+informal when the project was built, a download script, an analysis
 script and a one-off build of the Power BI CSVs with no saved builder.
 This document and `src/etl_pipeline.py` formalise it, so anyone can
 rebuild every derived file from the source downloads in `data/` and
@@ -47,7 +47,7 @@ python src/figures.py                  # figures 1-8 -> outputs/figures/
 
 `python src/etl_pipeline.py --validate-only` rebuilds all nine derived
 tables in memory and compares them with the committed files without writing
-anything. Current result: **exact reproduction** — every table matches
+anything. Current result: **exact reproduction**, every table matches
 with maximum absolute difference 0.0 (see the tolerances below).
 A rebuild into a fresh directory
 (`python src/etl_pipeline.py --out-dir /tmp/industry_etl_rebuild`)
@@ -66,7 +66,7 @@ by `etl_pipeline.py --validate-only` on 2026-11-29:
   `FactCountryYear_Full`: one row per country, 2023 only (183 rows).
   `FactIndicator_Full`: the panel long table remapped onto the
   261-country dimension plus the 2023 cross-country rows (5,339 rows).
-- **Inclusion rule — panel tables.** Unlike the Energy project, no
+- **Inclusion rule, panel tables.** Unlike the Energy project, no
   country-year is dropped: all 340 panel cells enter
   `FactCountryYear`, and WDI gaps stay as missing values rather than
   being filled. That is why `ManufVA_bnUSD` is empty in 106 rows (the
@@ -86,7 +86,7 @@ by `etl_pipeline.py --validate-only` on 2026-11-29:
   the cross files (High income, Low income, Lower middle income, Not
   classified, Upper middle income) have no ISO code and get no key.
   The other 35 entities in `data/wb_countries.csv` (e.g. AFR, HIC, LIC
-  — IBRD/IDA classification aggregates) were not returned by the
+IBRD/IDA classification aggregates) were not returned by the
   cross-country pull and are absent from the dimension. Country and
   region names come from `data/wb_countries.csv` with trailing spaces
   stripped (the raw file has e.g. "Latin America & Caribbean ").
@@ -94,7 +94,7 @@ by `etl_pipeline.py --validate-only` on 2026-11-29:
   the order of `src/download_data.py` (`NV.IND.MANF.ZS` = 1 …
   `SP.POP.TOTL` = 13). Keys 14–16 are derived (see below). Key 17 is
   GDP per capita PPP (constant 2021 international-$,
-  `NY.GDP.PCAP.PP.KD`) — it exists only in the 2023 cross-section, so
+  `NY.GDP.PCAP.PP.KD`), it exists only in the 2023 cross-section, so
   it appears only in `FactIndicator_Full`.
 - **Derived indicators (keys 14–16), exactly as in the paper
   (`src/analysis.py`):**
@@ -111,7 +111,7 @@ by `etl_pipeline.py --validate-only` on 2026-11-29:
     population. Also 234 rows.
 - **2023 cross-section (regression sample).** `FactCountryYear_Full`
   is not the raw cross pull: it applies the paper's regression-sample
-  filter (`src/analysis.py`, Finding 8) — both indicators present,
+  filter (`src/analysis.py`, Finding 8), both indicators present,
   real countries only (World Bank region ≠ "Aggregates"), GDP per
   capita PPP > 0. That turns the 228 entities with a manufacturing
   share and the 241 with GDP per capita PPP into the 183-country
@@ -126,14 +126,14 @@ by `etl_pipeline.py --validate-only` on 2026-11-29:
   4 dp. `data/analysis_subset.csv` keeps full precision.
   The 4 dp rounding uses Python's builtin `round()`, not pandas
   `.round()`: pandas rounds by scaling (×10⁴, round, ÷10⁴), which
-  moves two industry-VA values by 1 float64 ULP — China 2012
+  moves two industry-VA values by 1 float64 ULP, China 2012
   (3,685,734,798,264.65) and World 2010 (17,145,467,958,459.0).
   With Python's `round()` the rebuild is exact on all 4,870 rows.
-- **Known quirk — 9 duplicated rows in `FactIndicator_Full`.** The
+- **Known quirk, 9 duplicated rows in `FactIndicator_Full`.** The
   panel long table and the cross-country pull overlap for 2023,
   indicator 1: the 9 panel countries with 2023 manufacturing-share
   data (everyone except the US, whose series ends in 2021) appear
-  twice — once from the panel, once from the cross pull — with
+  twice, once from the panel, once from the cross pull, with
   identical values (e.g. Germany 2023: 18.9403 twice). The original
   one-off build concatenated the two sources without de-duplicating,
   and this pipeline reproduces that exactly (5,339 rows, duplicates
@@ -158,17 +158,17 @@ by `etl_pipeline.py --validate-only` on 2026-11-29:
 
 Total fact rows: 340 + 4,870 + 183 + 5,339 = **10,732**.
 
-## Coverage gaps (real WDI gaps, kept as missing — never filled)
+## Coverage gaps (real WDI gaps, kept as missing, never filled)
 
 - Manufacturing share starts 1995 (Poland), 1994 (Japan), 1997 (US),
   2004 (China); Germany's series starts 1991 (first year of reunified
   Germany). 35 of 340 panel cells have no manufacturing share.
 - Constant-price manufacturing value added exists for the US, China
-  and the world for 2015 only in this WDI vintage — 106 of 340 cells
+  and the world for 2015 only in this WDI vintage, 106 of 340 cells
   have no manufacturing VA, so those three are excluded from the
   value-added level comparisons (dashboard Q10).
 - Industry value added is missing in 41 cells; industry share in 16.
-- High-technology exports start 2007 — 160 of 340 cells are empty.
+- High-technology exports start 2007, 160 of 340 cells are empty.
 - Employment shares, labour force, unemployment, GDP per capita,
   GDP per worker and population are complete (340 of 340).
 
@@ -180,7 +180,7 @@ Total fact rows: 340 + 4,870 + 183 + 5,339 = **10,732**.
   cited. The 2 dp values round to the cited 1 dp values.
 - `FactIndicator` keeps 4 dp: Germany's industrial employment 1991 is
   14.5317m there vs 14.532m (3 dp) in `FactCountryYear` and 14.53m
-  (2 dp) in `results.json` — the same number at different precisions.
+  (2 dp) in `results.json`, the same number at different precisions.
 - The two industry-VA values above ~1e12 (China 2012, World 2010)
   cannot be represented to 4 dp in float64 (1 ULP ≈ 0.0005–0.002 at
   that magnitude); the committed values are the nearest floats to the
@@ -192,11 +192,11 @@ Total fact rows: 340 + 4,870 + 183 + 5,339 = **10,732**.
 There is no scheduled job, no incremental load and no data warehouse
 here: the sources are static WDI downloads, and a full rebuild from
 the raw files takes seconds. This script rebuilds the paper extract
-and the star-schema CSVs only — it does not rebuild `industry.db`
+and the star-schema CSVs only, it does not rebuild `industry.db`
 (`src/build_db.py`), `outputs/results.json` (`src/analysis.py`), the
 figures (`src/figures.py`) or the web dashboard (`dashboard/`). If the
 WDI files are re-downloaded in a later vintage, re-run the pipeline
-and check `etl_pipeline.py --validate-only` — the validation step
+and check `etl_pipeline.py --validate-only`, the validation step
 exists precisely to catch silent source revisions (a new vintage will
 change values, and the check will say so rather than silently
 passing).

@@ -1,4 +1,4 @@
-# SQL results — Germany Industrial Transition dashboard
+# SQL results, Germany Industrial Transition dashboard
 
 Every query in `queries.sql`, run against the star-schema CSVs in
 `powerbi/data/` with the repository venv Python (`sqlite3` module,
@@ -7,7 +7,7 @@ loads them). Each query is followed by its real result table.
 Expected values are from `QUESTIONS.md` and `outputs/results.json`;
 verification notes sit under each table.
 
-## 1. Q1 — Germany manufacturing share and output, 1991-2024
+## 1. Q1, Germany manufacturing share and output, 1991–2024
 
 ```sql
 SELECT
@@ -61,7 +61,7 @@ Rows returned: 34
 
 Verified: matches QUESTIONS.md Q1 and Q3 exactly -- share 24.6% in 1991 -> 18.0% in 2024, output $531.7bn -> $710.8bn, and the share troughed at 17.3% in the 2009 crisis year.
 
-## 2. Q3 — Germany manufacturing output by decade (decade means)
+## 2. Q3, Germany manufacturing output by decade (decade means)
 
 ```sql
 SELECT
@@ -89,7 +89,7 @@ Rows returned: 4
 
 Verified: the decade mean shares match QUESTIONS.md Q14 exactly (21.0% / 19.7% / 19.9% / 18.5%). The output means are computed from the same rows -- they rise every decade (496.3 -> 568.0 -> 687.8 -> 725.2 $bn) even as the share falls, which is the Q3 story: share down, output up.
 
-## 3. Q3 — Peak manufacturing output year for Germany
+## 3. Q3, Peak manufacturing output year for Germany
 
 ```sql
 SELECT
@@ -110,7 +110,7 @@ Rows returned: 1
 
 Verified: matches QUESTIONS.md Q3 -- peak $754.6bn in 2022, slipping to $710.8bn in 2024 (-5.8%).
 
-## 4. Q6 — Waterfall sub-period deltas in manufacturing value added, Germany
+## 4. Q6, Waterfall sub-period deltas in manufacturing value added, Germany
 
 ```sql
 WITH v AS (
@@ -145,9 +145,9 @@ SELECT
 
 Rows returned: 1
 
-Verified: matches QUESTIONS.md Q6 exactly -- 1991-2000 +7.6, 2000-2008 +92.1, 2008-2009 -125.8, 2009-2018 +244.0, 2018-2022 +5.0, 2022-2024 -43.8, net 1991->2024 +179.1. The deltas come from the long table's full-precision dollar values (FactIndicator, IndicatorKey 3); see the note in queries.sql for why the wide table's 2-decimal $bn values would give 92.2 and 243.9 on two sub-periods.
+Verified: matches QUESTIONS.md Q6 exactly -- 1991–2000 +7.6, 2000–2008 +92.1, 2008–2009 -125.8, 2009–2018 +244.0, 2018–2022 +5.0, 2022–2024 -43.8, net 1991->2024 +179.1. The deltas come from the long table's full-precision dollar values (FactIndicator, IndicatorKey 3); see the note in queries.sql for why the wide table's 2-decimal $bn values would give 92.2 and 243.9 on two sub-periods.
 
-## 5. Q7 — Manufacturing-share ranking, 2024
+## 5. Q7, Manufacturing-share ranking, 2024
 
 ```sql
 SELECT
@@ -178,7 +178,7 @@ Rows returned: 9
 
 Verified: matches QUESTIONS.md Q7 exactly -- #3 of the 9 panel countries with 2024 data (China 24.8%, Japan 18.8%, Germany 18.0%, Poland 16.1%, Italy 15.1%, World 14.9%, EU 14.3%, France 9.6%, UK 8.0%). The US is excluded: its 2024 manufacturing-share value is missing in this WDI vintage.
 
-## 6. Q8 / Q17 — Manufacturing-share change, first available year -> latest available year
+## 6. Q8 / Q17, Manufacturing-share change, first available year -> latest available year
 
 ```sql
 WITH firsts AS (
@@ -230,9 +230,9 @@ ORDER BY change_pp;
 
 Rows returned: 10
 
-Verified: matches QUESTIONS.md Q8 and Q17 exactly -- UK -8.2 pp (16.2% -> 8.0%, 1991-2024) fell most, then China -6.7 pp (31.5% -> 24.8%, 2004-2024) and Germany -6.6 pp (24.6% -> 18.0%); Poland lost least at -3.2 pp (19.3% -> 16.1%, 1995-2024). All ten panel countries lost share. The US row uses its latest available year, 2021 (-5.6 pp since 1997), as in Q17.
+Verified: matches QUESTIONS.md Q8 and Q17 exactly -- UK -8.2 pp (16.2% -> 8.0%, 1991–2024) fell most, then China -6.7 pp (31.5% -> 24.8%, 2004–2024) and Germany -6.6 pp (24.6% -> 18.0%); Poland lost least at -3.2 pp (19.3% -> 16.1%, 1995–2024). All ten panel countries lost share. The US row uses its latest available year, 2021 (-5.6 pp since 1997), as in Q17.
 
-## 7. Q11 — Cross-section size: countries in the 2023 scatter
+## 7. Q11, Cross-section size: countries in the 2023 scatter
 
 ```sql
 SELECT
@@ -249,7 +249,7 @@ Rows returned: 1
 
 Verified: matches QUESTIONS.md Q11 and results.json (cross_n) -- 183 countries in the 2023 cross-section.
 
-## 8. Q11 — Cross-section 2023 by income quartile
+## 8. Q11, Cross-section 2023 by income quartile
 
 ```sql
 WITH q AS (
@@ -283,7 +283,7 @@ Rows returned: 4
 
 Verified: the four quartile counts sum to 183, the cross-section size above. The mean shares are nearly flat across income quartiles (10.0% / 11.9% / 11.6% / 12.3%), matching QUESTIONS.md Q11: income explains almost none of the variation (paper regression R-squared 0.008). The regression itself is share on the natural log of GDP per capita (slope 0.547, intercept 6.16) and needs a logarithm, which is not standard SQL, so it is not computed in queries.sql; it was checked in Python instead -- Germany: predicted 12.21% at $63,140 per capita, actual 18.94%, residual +6.73 pp, exactly as in results.json.
 
-## 9. Q14 — Decade means for Germany
+## 9. Q14, Decade means for Germany
 
 ```sql
 SELECT
@@ -312,7 +312,7 @@ Rows returned: 4
 
 Verified: matches QUESTIONS.md Q14 exactly -- share 21.0% / 19.7% / 19.9% / 18.5%, industrial jobs 13.24m / 11.54m / 11.26m / 11.28m, GDP per worker $101,728 / $114,640 / $119,758 / $123,700.
 
-## 10. Q15 — Bump chart: manufacturing-share rank at 1991 / 2000 / 2010 / 2024
+## 10. Q15, Bump chart: manufacturing-share rank at 1991 / 2000 / 2010 / 2024
 
 ```sql
 WITH r AS (
@@ -357,7 +357,7 @@ Rows returned: 10
 
 Verified: matches QUESTIONS.md Q15 exactly -- Germany #1 in 1991, #2 in 2000, #3 in 2010 and #3 in 2024. The UK falls furthest (#4 -> #9), France slides #5 -> #8, China enters at #1 in 2010 and Japan is #1 in 2000. The counts of countries with data in each benchmark year are 5 (1991), 9 (2000), 10 (2010) and 9 (2024), as stated in Q15; the United States has no rank in 1991 (series starts 1997) or 2024 (no 2024 value).
 
-## 11. Q19 — Europe 2023, top 10 among the 43 tile-map countries
+## 11. Q19, Europe 2023, top 10 among the 43 tile-map countries
 
 ```sql
 SELECT
